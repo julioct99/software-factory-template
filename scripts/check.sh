@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# TODO: add your commands, then delete the two lines below.
-echo "check.sh is not configured yet" >&2
-exit 1
+for script in scripts/*.sh; do bash -n "$script"; done
+python3 -m json.tool .claude/settings.json >/dev/null
+
+# TODO: add your project's lint, format check, tests and build below.
+echo "check.sh: scripts and settings are valid"

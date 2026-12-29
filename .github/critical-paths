@@ -1,0 +1,13 @@
+# PRs that touch a path matching one of these get the `risk:critical` label.
+# One extended regex per line, matched against the path from the repo root, ignoring case.
+
+# The factory's own rules and checks
+^\.github/
+^\.claude/
+^scripts/
+^CLAUDE\.md$
+
+# Common risky areas. Adjust to your project.
+(^|/)(auth|security|payments?|billing)(/|\.|$)
+(^|/)migrations?/
+(^|/)\.env
