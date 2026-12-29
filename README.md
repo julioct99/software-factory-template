@@ -12,6 +12,10 @@ merged. A human reviews and merges.
 Issues are planned in rounds. When several can be built without getting in each other's way, you're offered
 them together, up to 3, each in its own session. Otherwise you're offered only the next one.
 
+When issues depend on each other, you can ask for a workstream of any length: the agent builds them one after another,
+each PR stacked on the previous one, and you review and merge them in order. Issues in it that can run side by side
+are built together: A, B, C1, C2, D becomes A → B → (C1 + C2) → D.
+
 It assumes GitHub and Claude Code.
 
 ## Start a new project
@@ -31,6 +35,7 @@ It assumes GitHub and Claude Code.
 | | |
 |---|---|
 | `/next-issue` | Take the next `ready` issue to a PR, reviewed by a second agent first. One per run. It says what else can run alongside: start that in another session with `/next-issue <n>` |
+| `/workstream 3` | Build the next 3 issues, or as many as you say, without waiting for you to merge each one. Asking in your own words works too. Each PR is stacked on the previous one and stays a draft until its turn. What can't go ahead without an earlier issue is marked ⛔ at the top of its PR |
 | `/plan-features` | Turn the next features in the brief, or a new request, into issues, in rounds that can be built side by side |
 | Design feedback | The agent records it in the project's `docs/design.md`, and asks whether to add it to your blueprint, for all projects |
 | [`docs/learnings/`](docs/learnings/README.md) | What agents learned while building: what got in the way, what worked and what they found out. You decide which ones become a change to the project, this template or your blueprint |
@@ -82,11 +87,11 @@ the agent can read it. Never put secrets in it.
 
 - `scripts/protect-main.sh` blocks direct pushes and force-pushes to `main`, and requires a PR with a
   passing check. It needs admin rights, and private repositories need a paid GitHub plan.
-- `.github/workflows/main-guard.yml` fails when a commit reaches `main` without a merged PR. It tells you afterwards
-  and can't block anything, so it matters most where `main` can't be protected. A commit message with `[skip ci]`
-  keeps it from running.
 - It does not stop an agent that acts under your GitHub account from merging a green PR. It requires
   no approvals, because GitHub doesn't let you approve your own PR.
+- `.github/workflows/main-guard.yml` fails when a commit reaches `main` without a merged PR. It tells you afterwards
+  and can't block anything, so it matters most where `main` can't be protected. It can miss a push whose
+  message has `[skip ci]`, or one of commits that are already in an open PR.
 - `risk:critical` is a flag for you. It doesn't block merging.
 - Agents merge a PR or apply `ready` only when you ask for that one, in their conversation. That is a rule in
   `CLAUDE.md`: an agent using your account could still do it. Enforcing it, or real approvals, takes a separate
@@ -94,7 +99,8 @@ the agent can read it. Never put secrets in it.
 - The deny rules in `.claude/settings.json` and the rules in `CLAUDE.md` cover merging and editing the
   checks. They are guardrails, not a security boundary: review the diff, including `scripts/`.
 - Threads in a Claude project, and cloud sessions with several repositories, don't read `.claude/settings.json`, so the
-  deny rules don't apply there (see `docs/cloud-setup.md`). Where they do apply, they also block a merge you asked for: do that one yourself.
+  deny rules don't apply there (see `docs/cloud-setup.md`). Where they do apply, they also block a merge
+  you asked for: do that one yourself.
 
 `grep -rnE 'TODO|OWNER/REPO' . --exclude-dir=.git` lists most of what's left.
 

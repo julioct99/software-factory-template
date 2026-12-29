@@ -1,8 +1,8 @@
 name: CI
 
 on:
+  # No branch filter: PRs stacked on another branch (see the workstream skill) need the checks too.
   pull_request:
-    branches: [main]
   push:
     branches: [main]
 
