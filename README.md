@@ -12,6 +12,10 @@ merged. A human reviews and merges.
 Issues are planned in rounds. When several can be built without getting in each other's way, you're offered
 them together, up to 3, each in its own session. Otherwise you're offered only the next one.
 
+When issues depend on each other, you can ask for a workstream of any length: the agent builds them one after another,
+each PR stacked on the previous one, and you review and merge them in order. Issues in it that can run side by side
+are built together: A, B, C1, C2, D becomes A → B → (C1 + C2) → D.
+
 It assumes GitHub and Claude Code.
 
 ## Start a new project
@@ -30,6 +34,7 @@ It assumes GitHub and Claude Code.
 | | |
 |---|---|
 | `/next-issue` | Take the next `ready` issue to a PR, reviewed by a second agent first. One per run. It says what else can run alongside: start that in another session with `/next-issue <n>` |
+| `/workstream 3` | Build the next 3 issues, or as many as you say, without waiting for you to merge each one. Asking in your own words works too. Each PR is stacked on the previous one and stays a draft until its turn. What can't go ahead without an earlier issue is marked ⛔ at the top of its PR |
 | `/plan-features` | Turn the next features in the brief, or a new request, into issues, in rounds that can be built side by side |
 | Design feedback | The agent records it in the project's `docs/design.md`, and asks whether to add it to your blueprint, for all projects |
 | [`docs/learnings/`](docs/learnings/README.md) | What agents learned while building: what got in the way, what worked and what they found out. You decide which ones become a change to the project, this template or your blueprint |

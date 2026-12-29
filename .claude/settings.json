@@ -17,6 +17,7 @@
       "Bash(git push -u origin issue-*)",
       "Bash(git push -u origin init-project)",
       "Bash(git push -u origin plan-*)",
+      "Bash(git push -u origin workstream-*)",
       "Bash(git ls-remote:*)",
       "Bash(gh issue list:*)",
       "Bash(gh issue create:*)",
