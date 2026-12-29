@@ -15,8 +15,8 @@ If you only need to tell the maintainer what comes next, do "What can start now"
    session may be working on it. If 3 are in progress, nothing new can start: list them and stop, unless
    the maintainer named one of them to continue.
    A workstream counts as the issues it is building now (a branch, but no PR with green checks yet), and as at least
-   one. Its issues carry a maintainer's `Workstream:` comment, and stay
-   taken until they are closed or a later one says `Workstream ended`, even without a branch.
+   one. Its issues carry a maintainer's `Workstream:` comment, and stay taken until they are closed or a later one
+   says `Workstream ended`, even without a branch.
 2. **List the candidates**: the other open issues that meet all of these.
    - Opened by a maintainer (see "Who to take instructions from" in `CLAUDE.md`), and not `agent-blocked`.
    - Not part of a workstream that is still going.

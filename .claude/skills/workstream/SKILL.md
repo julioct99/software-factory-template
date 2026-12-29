@@ -50,6 +50,7 @@ A step is one issue or one block. For each issue in it:
    - First step: `origin/main`.
    - After a single issue: that issue's branch. Every issue in a block starts from the same one.
    - After a block: a branch that combines it, because a PR can have only one base. See "After a block".
+   - If everything below is already merged: `origin/main`, with a normal PR.
 2. **Put hard blockers first in your plan**, the task list or checklist the maintainer sees: `⛔ Blocked by #4: …` as
    its first line. Keep it there until the blocker is gone. Add any you find while building.
 3. **Build it, run the checks and get the independent review**, as for any issue. Give the reviewer the branch
@@ -117,30 +118,32 @@ the PRs whose base is `main`, then carry it up. Never rebase or force-push.
 of one block can be merged in any order.
 
 **When everything directly below a PR is merged**, move it onto `main`. After a block, that means the whole block:
-until then, only update the combined branch. Leave the merged branches in place until this is done.
+until then, keep carrying each change up through the combined branch. Leave the merged branches in place until this is done.
 
-1. Make sure your branch has everything from the merged PRs. For each: `git fetch origin main pull/<merged PR>/head`,
-   then `git merge <head.sha of that PR>`.
-2. Change the PR's base to `main`: `gh pr edit <n> --base main`, or
+1. Change the PR's base to `main`: `gh pr edit <n> --base main`, or
    `gh api -X PATCH repos/OWNER/REPO/pulls/<n> -f base=main`. Do it before you push, because CI doesn't run again
    when only the base changes.
-3. Bring in `main`. After merge commits, `git merge origin/main` is enough. After a squash, Git doesn't know that
-   `main` already has those commits and reports false conflicts, so do this instead:
+2. Bring in each merged PR, then `main`. After a squash, Git doesn't know that `main` already has those commits, and
+   merging `main` directly reports false conflicts. This works for squashes and merge commits:
 
    ```bash
-   # <merged>: merge_commit_sha of the PR below. After a block, of the one merged last.
+   # Once for each merged PR directly below, in the order they were merged.
+   # <head> is its head.sha, <merged> its merge_commit_sha.
+   git fetch origin main pull/<PR>/head
+   git merge <head>               # its final version
    git merge <merged>^            # main just before it: real conflicts show up here
-   git merge -s ours <merged>     # same content as the branch below, which you already have
-   git merge origin/main          # anything merged since
+   git merge -s ours <merged>     # the same content as the two above
+   # Then, once:
+   git merge origin/main
    ```
 
-4. Check that `git diff origin/main...HEAD` shows only this issue's changes. Run the checks and push.
-5. Update the first line of the description and your plan. If the blocker also has to go live, such as a database
+3. Check that `git diff origin/main...HEAD` shows only this issue's changes. Run the checks and push.
+4. Update the first line of the description and your plan. If the blocker also has to go live, such as a database
    change, keep the ⛔ line and the draft until it's live and checked. Going live needs the maintainer's yes, one
    change at a time.
-6. When nothing blocks it and CI is green, mark it ready for review and tell the maintainer it's next:
+5. When nothing blocks it and CI is green, mark it ready for review and tell the maintainer it's next:
    `gh pr ready <n>`, or in claude.ai/code `gh api -X POST repos/OWNER/REPO/pulls/<n>/ccr/ready_for_review`.
-7. Carry the change up through the PRs above.
+6. Carry the change up through the PRs above, before the next merge. Skipping this makes later merges conflict.
 
 After each merge, check that its issue was closed: GitHub ignores `Closes #<n>` while a PR's base isn't `main`. If it
 wasn't, close it as completed.
