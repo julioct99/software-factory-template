@@ -62,8 +62,9 @@ issues a maintainer opened: they can re-file someone else's.
 - **Keep `docs/product.md` current, in the same PR.** Update the feature's status (`shipped` once its last
   issue is done), and record product decisions and new open questions. Changing goals, non-goals,
   constraints or the feature list needs the maintainer's OK: propose it in the issue.
-- **Record what finished work cost.** Before opening a PR, add the merged PRs missing from
-  [`docs/costs.md`](docs/costs.md), as it describes. Don't add the PR you're opening.
+- **Record what finished work cost.** Before opening a PR, update
+  [`docs/costs.md`](docs/costs.md) as it describes: merged PRs, work without a PR, and the totals.
+  Don't add the PR you're opening.
 - **Add or update tests for every change.**
 - **Run `./scripts/check.sh` before pushing.** Format only the files you touched.
 - **Keep PRs small and focused**: only what the issue asks. No unrelated refactors, renames,

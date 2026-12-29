@@ -30,7 +30,7 @@ It assumes GitHub and Claude Code.
 | `risk:critical` | CI adds it to PRs that touch `.github/critical-paths`: read those line by line |
 | `agent-blocked` | An agent has a question, or gave up after 3 attempts |
 | `./scripts/metrics.sh OWNER/REPO` | PRs merged with no later commits, time to merge, issues that got blocked |
-| [`docs/costs.md`](docs/costs.md) | What each issue cost in agent usage, as an estimate |
+| [`docs/costs.md`](docs/costs.md) | What each issue and the work around them cost, and how much used credits, as an estimate |
 
 The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/cloud-setup.md`.
 
@@ -46,7 +46,8 @@ The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/clou
    `.github/critical-paths`.
 8. For claude.ai/code, follow `docs/cloud-setup.md`.
 9. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
-10. Replace this README, and `LICENSE` with your project's own. Empty the table in `docs/costs.md`.
+10. Replace this README, and `LICENSE` with your project's own. Empty the table in `docs/costs.md`
+    and set its totals to 0.00.
 
 ## What keeps the agent in check
 
