@@ -90,7 +90,8 @@ On a branch `init-project` from an up-to-date `main`:
    If the project has no user interface, delete the file and every mention of it.
 10. Replace `README.md` with the project's own. Leave `LICENSE` for the maintainer and mention it.
 11. If the table in `docs/costs.md` has rows besides the totals, delete them, because they belong to
-    the template, and set the totals to 0.00.
+    the template, and set the totals to 0.00. For the same reason, delete any entries in `docs/learnings/`, but keep
+    its `README.md`.
 
 Run `./scripts/setup.sh` and `./scripts/check.sh` until both pass, then push and open the PR.
 

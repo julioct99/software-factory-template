@@ -89,6 +89,11 @@ issues a maintainer opened: they can re-file someone else's.
   says a choice about technology, product or ways of working is for all their projects, offer a PR to the
   blueprint. For any PR there, follow its README and leave out anything private from this project. If you can't open it, put the change in
   your final message.
+- **Log learnings in the same PR**: what got in the way, what worked well enough to repeat, and what we found
+  out that would change how we build. Add or update an entry in [`docs/learnings/`](docs/learnings/README.md), only
+  if it leads to something to change or keep doing. If there's no PR to put it in, say it in your final message.
+  **Before opening any PR, check for learnings that haven't been logged yet**, including from earlier PRs and
+  from work that ended without one. Logging one doesn't change a rule: the maintainer decides that.
 - **Record what finished work cost.** Before opening a PR, update
   [`docs/costs.md`](docs/costs.md) as it describes: merged PRs, work without a PR, and the totals.
   Don't add the PR you're opening.
