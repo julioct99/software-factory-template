@@ -14,7 +14,8 @@
       "Bash(git pull:*)",
       "Bash(gh issue view:*)",
       "Bash(gh pr view:*)",
-      "Bash(git push -u origin issue-*)"
+      "Bash(git push -u origin issue-*)",
+      "Bash(git push -u origin init-project)"
     ],
     "deny": [
       "Bash(git push --force:*)",

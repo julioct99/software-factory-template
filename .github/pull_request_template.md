@@ -16,6 +16,7 @@ What the change does and why, in plain language, from the user's or product's po
 ## How it was tested
 
 - [ ] `./scripts/check.sh` passes
+- [ ] `docs/product.md` is up to date, or not affected
 - [ ] New or updated tests: <!-- list them, or say why none -->
 
 ## Screenshots

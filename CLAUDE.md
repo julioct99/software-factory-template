@@ -6,6 +6,8 @@ Guidance for Claude Code (and humans) working in this repo.
 
 TODO: what the product is, who uses it, and the current state.
 
+Goals, features and non-goals are in [`docs/product.md`](docs/product.md).
+
 ## Commands
 
 | Command | What it does |
@@ -49,6 +51,11 @@ maintainer's input), `needs-spec` (too vague to start).
 - **Read the whole issue first**, comments included. If the acceptance criteria are ambiguous or
   contradict the code, **ask instead of guessing**: comment on the issue with the specific question,
   add `agent-blocked` and stop. If `gh` isn't available, put the question in your final message.
+- **Check the issue against `docs/product.md`.** If it conflicts with a goal, non-goal or constraint, ask
+  as above.
+- **Keep `docs/product.md` current, in the same PR.** Update the feature's status (`shipped` once its last
+  issue is done), and record product decisions and new open questions. Changing goals, non-goals,
+  constraints or the feature list needs the maintainer's OK: propose it in the issue.
 - **Add or update tests for every change.**
 - **Run `./scripts/check.sh` before pushing.** Format only the files you touched.
 - **Keep PRs small and focused**: only what the issue asks. No unrelated refactors, renames,
