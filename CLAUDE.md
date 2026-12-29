@@ -138,8 +138,8 @@ a session can stop without notice, for example at a usage limit.
   - **PRs without an issue** get one too when they change code, checks or these rules, the setup PR included. Tell the
     reviewer what was asked instead of an issue number.
   - **Commits after the verdict** need another look at just those commits if they change what the code does, what a
-    check enforces or what a rule means. This doesn't count towards the two. Wording, formatting, logs and merges of
-    `main` without conflicts don't need one. If something went in without a review, say so in the PR.
+    check enforces or what a rule means. This doesn't count towards the two. Wording, formatting, logs and
+    merges of `main`, or of the branch below in a workstream, without conflicts don't need one. If something went in without a review, say so in the PR.
 - **Stop after 3 failed attempts.** If the same check still fails after 3 fixes, or you're going in
   circles, stop: comment on the issue with what you tried and what you think is wrong, add
   `agent-blocked`, and wait.
