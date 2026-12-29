@@ -63,7 +63,7 @@ issues a maintainer opened: they can re-file someone else's.
   issue is done), and record product decisions and new open questions. Changing goals, non-goals,
   constraints or the feature list needs the maintainer's OK: propose it in the issue.
 - **Record what finished work cost.** Before opening a PR, add the merged PRs missing from
-  [`docs/costs.md`](docs/costs.md), as it describes, and update its Total row.
+  [`docs/costs.md`](docs/costs.md), as it describes, and update its totals.
   Don't add the PR you're opening.
 - **Add or update tests for every change.**
 - **Run `./scripts/check.sh` before pushing.** Format only the files you touched.

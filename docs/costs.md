@@ -8,11 +8,12 @@ adds the rows its predecessors couldn't: before opening one, find the merged PRs
 and add them.
 
 - One row per session, with every PR it produced. If a session on the table merged another PR, add the PR
-  to its row and read the cost again.
+  to its row, and read the cost and the credits again.
 - Leave out open PRs, PRs whose session is still working, and Dependabot's.
 - An issue that took several sessions gets a row for each.
 - If two PRs add the same row, keep one.
-- Keep **Total** as the last row, and update it with the command below every time you edit the table.
+- Keep the three totals as the last rows, and update them with the command below every time you edit the
+  table.
 
 **Where the figure comes from**
 
@@ -24,12 +25,33 @@ and add them.
 - **The PR has a session link, but you don't have that tool**: leave the row out for a later PR.
 - **No way to get a figure**: write `unknown`. Never guess one.
 
-| Work | PRs | Estimated cost (USD) |
-|---|---|---|
-| **Total** | | **0.00** |
+**Built with credits?** Once a subscription's included usage runs out, work continues on usage credits, which
+cost extra. Write one of these exactly, and amounts without `$`, or the totals come out wrong.
 
-This prints the total, without counting the Total row or `unknown` costs:
+- `no`: all of it was covered by the subscription.
+- `yes`: all of it used credits. Also write `yes` for work paid through an API key.
+- `partly 1.20`: it switched partway, and about $1.20 of the cost used credits.
+- `unknown`: you can't tell, for example for work done on the maintainer's computer. The totals count it as covered by the subscription, so the real total may be
+  higher.
+
+In claude.ai/code, call `list_events` for the session with kind `rate_limit_event`, back to its start.
+Credits are in use from an event where `isUsingOverage` is true until one where it is false. With no such
+event it is `no`. For a switch partway, take `total_cost_usd` from the `result` events around it.
+
+| Work | PRs | Estimated cost (USD) | Built with credits? |
+|---|---|---|---|
+| **Total cost** | | **0.00** | |
+| **Covered by subscription** | | **0.00** | |
+| **Real total** | | **0.00** | |
+
+The real total is the part paid with credits, on top of the subscription's own price. This prints all three:
 
 ```bash
-awk -F'|' '!/\*\*Total\*\*/ && $4+0 {t+=$4} END {printf "%.2f\n", t}' docs/costs.md
+awk -F'|' '
+  $2 ~ /\*\*/ || !($4+0) { next }
+  { total += $4 }
+  $5 ~ /yes/ { credits += $4 }
+  $5 ~ /partly/ { sub(/.*partly/, "", $5); credits += $5 }
+  END { printf "Total cost %.2f\nCovered by subscription %.2f\nReal total %.2f\n", total, total - credits, credits }
+' docs/costs.md
 ```

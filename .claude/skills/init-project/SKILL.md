@@ -62,8 +62,8 @@ On a branch `init-project` from an up-to-date `main`:
 7. Add the package ecosystem to `.github/dependabot.yml`, and build output to `.gitignore`.
 8. Adjust `.github/critical-paths` to where this project's risky code will live.
 9. Replace `README.md` with the project's own. Leave `LICENSE` for the maintainer and mention it.
-10. If the table in `docs/costs.md` has rows besides Total, delete them, because they belong to the
-    template, and set Total to 0.00.
+10. If the table in `docs/costs.md` has rows besides the totals, delete them, because they belong to
+    the template, and set the totals to 0.00.
 
 Run `./scripts/setup.sh` and `./scripts/check.sh` until both pass, then push and open the PR.
 
