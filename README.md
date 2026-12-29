@@ -30,7 +30,7 @@ It assumes GitHub and Claude Code.
 | `risk:critical` | CI adds it to PRs that touch `.github/critical-paths`: read those line by line |
 | `agent-blocked` | An agent has a question, or gave up after 3 attempts |
 | `./scripts/metrics.sh OWNER/REPO` | PRs merged with no later commits, time to merge, issues that got blocked |
-| [`docs/costs.md`](docs/costs.md) | What each issue cost, and how much of it used credits, as an estimate |
+| [`docs/costs.md`](docs/costs.md) | What each issue and the work around them cost, and how much used credits, as an estimate |
 
 The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/cloud-setup.md`.
 
