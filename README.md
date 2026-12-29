@@ -60,7 +60,7 @@ the agent can read it. Never put secrets in it.
 
 ### Or set it up by hand
 
-1. Fill in `docs/product.md`, and "This project" in `docs/design.md`. 
+1. Fill in `docs/product.md`, and "This project" in `docs/design.md`.
    If you have a blueprint, put its `design.md` above "This project", its stack and working style in `CLAUDE.md`,
    and its product defaults in the brief. Leave out what you don't want public if this repository is.
 2. Fill in `scripts/setup.sh` (install dependencies) and `scripts/check.sh` (lint, test, build).
