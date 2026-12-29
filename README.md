@@ -37,7 +37,6 @@ The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/clou
 
 1. Fill in `docs/product.md`.
 2. Fill in `scripts/setup.sh` (install dependencies) and `scripts/check.sh` (lint, test, build).
-   CI fails until `check.sh` is filled in.
 3. Add your toolchain step to `.github/workflows/ci.yml`.
 4. Replace every `TODO` in `CLAUDE.md`, and `OWNER/REPO` in `.claude/settings.json`.
 5. Add your tools to the `allow` list in `.claude/settings.json`.
