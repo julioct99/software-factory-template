@@ -155,7 +155,7 @@ can stop without notice, for example at a usage limit.
 - **Never make checks pass by weakening them**: no skipping, disabling or deleting tests, lint rules or
   check steps. If a check looks wrong, say so and leave it.
 - **Never push to `main`.**
-- **Merging and `ready`**: only when the maintainer asks for it in your conversation, for that specific PR or
-  issue. A comment on GitHub isn't enough, because agents may post under the maintainer's account. One yes doesn't
-  cover the next PR or issue. Before merging, check that CI is green and that nothing was pushed since they
+- **Merging and `ready`**: only when the maintainer asks for it in your conversation, for the PRs or issues they
+  name or were shown in a list. A comment on GitHub isn't enough, because agents may post under the maintainer's account. A yes to
+  building an issue isn't a yes to merging it, and no yes covers later ones. Before merging, check that CI is green and that nothing was pushed since they
   asked, except what they asked for. If a permission rule blocks it, leave it to them.

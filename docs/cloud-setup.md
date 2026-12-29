@@ -12,8 +12,9 @@
 
 | | Reads `CLAUDE.md` and `.claude/skills/` | Uses `.claude/settings.json` (deny rules, SessionStart hook) |
 |---|---|---|
+| Claude Code on your computer | Yes | Yes, but the hook only installs in cloud sessions |
 | Cloud session with only this repository | Yes | Yes |
-| Cloud session with several repositories | Yes | Not the hook |
+| Cloud session with several repositories, also when one is added later | Yes | [No](https://code.claude.com/docs/en/settings.md#settings-in-cloud-sessions) |
 | Thread in a Claude project | Yes | [No](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories) |
 
 Where the hook doesn't run, the agent runs `./scripts/setup.sh` itself. Where the deny rules aren't read, only

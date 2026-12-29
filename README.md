@@ -93,8 +93,8 @@ the agent can read it. Never put secrets in it.
   GitHub account or app for the agent.
 - The deny rules in `.claude/settings.json` and the rules in `CLAUDE.md` cover merging and editing the
   checks. They are guardrails, not a security boundary: review the diff, including `scripts/`.
-- Threads in a Claude project don't read `.claude/settings.json`, so the deny rules don't apply there (see
-  `docs/cloud-setup.md`). Where they do apply, they also block a merge you asked for: do that one yourself.
+- Threads in a Claude project, and cloud sessions with several repositories, don't read `.claude/settings.json`, so the
+  deny rules don't apply there (see `docs/cloud-setup.md`). Where they do apply, they also block a merge you asked for: do that one yourself.
 
 `grep -rnE 'TODO|OWNER/REPO' . --exclude-dir=.git` lists most of what's left.
 
