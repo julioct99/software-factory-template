@@ -21,7 +21,11 @@ $ARGUMENTS
    - One issue = one small PR. Prefer thin end-to-end slices over layers ("save one entry", not "build
      the database").
    - Acceptance criteria must be checkable by a test or by a concrete manual step.
+   - "How to try it" gives the maintainer two or three short steps, and says where: the preview, or the live site
+     once merged. If there is nothing to see, say what to check instead.
    - Name the feature under "Notes / hints".
+   - Call the drafts A, B, C and so on, also under `Depends on:`. GitHub counts issues and PRs together, so you can't
+     know the numbers yet.
    - If something is undecided, write the question in the issue instead of picking an answer.
 4. Plan the sequence, so that as much as possible can be built side by side:
    - `Depends on:` lists the issues that must be finished first, or `none`. Only real needs: a preferred
@@ -40,9 +44,10 @@ $ARGUMENTS
    run in parallel, and why the others can't. If `docs/learnings/` has `open` entries, also name up to 3 worth
    applying, by impact and how often they were seen, and ask separately which ones to apply: approving the plan
    doesn't approve them. Wait for approval.
-6. Create the labels if any are missing (`./scripts/create-labels.sh OWNER/REPO`), then the issues in
-   dependency order, all labelled `needs-spec`. Check existing titles first, so a second run creates no
-   duplicates. **Never apply `ready`**: that is the maintainer's approval to start work.
+6. Create the labels if any are missing (`./scripts/create-labels.sh OWNER/REPO`), then the issues one at a time, in
+   dependency order, with `./scripts/create-issue.sh OWNER/REPO TITLE BODY_FILE`. It adds `needs-spec` and skips
+   titles that already exist. Replace the draft letters with the real numbers as you go, and show which letter became
+   which number. **Never apply `ready`** here: that is the maintainer's approval to start work.
 7. Add the issue numbers, and any approved brief change, to `docs/product.md`: in the setup PR if it's
    still open, otherwise in a small PR from a `plan-<slug>` branch.
 8. Record the maintainer's answer on each learning you named, in the same PR as step 7, as "How a learning gets

@@ -47,8 +47,11 @@ Each issue runs in its own session, with its own branch and PR.
    - No name: take the first one picked. If none is `ready`, make the offer above and stop.
 2. **Say what else could run alongside it**, in one line, if anything can: the maintainer can start it in
    another session with `/next-issue <n>`. Don't wait for an answer.
-3. **Claim it** once you've read the whole issue and have no questions. Check again that the remote has no
+3. **Check that it's still true.** Compare it with the current docs and code, and with what was merged since it was
+   written: names, places, links, and features it says are missing. If only the description is out of date, say what
+   changed in a comment on the issue and go on. If what to build or the acceptance criteria would change, ask first.
+4. **Claim it** once you've read the whole issue and have no questions. Check again that the remote has no
    `issue-<n>-*` branch, then create it and push it before you write any code, so other sessions leave it alone.
    If one has appeared, another session took it: go back to "What can start now".
-4. **Implement it** with the full agent workflow in `CLAUDE.md`, review and PR included.
-5. **One issue per run.** Finish with the PR link, or with the question that blocks you.
+5. **Implement it** with the full agent workflow in `CLAUDE.md`, review and PR included.
+6. **One issue per run.** Finish with the PR link, or with the question that blocks you.

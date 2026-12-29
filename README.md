@@ -22,7 +22,8 @@ It assumes GitHub and Claude Code.
    blueprint (see below), name its repository too.
 3. Answer its questions, and approve the brief, the stack and the issue list. It stops for each.
 4. Review and merge the setup PR.
-5. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
+5. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`. On a private repository this
+   needs a paid GitHub plan.
 6. Swap `needs-spec` for `ready` on the issues you want built.
 
 ## Day to day
@@ -46,7 +47,7 @@ The brief lives in `docs/product.md`, and the design rules in `docs/design.md`. 
 The template works without one: `/init-project` then proposes everything itself.
 
 This template is about how to build. What you like to build with goes in a repository of your own, private if
-you want, with a `README.md` and any of these files:
+you want. Create it with a `README.md`, so that it has a `main` for PRs to merge into. Add any of these files:
 
 | File | Your defaults for |
 |---|---|
@@ -81,13 +82,19 @@ the agent can read it. Never put secrets in it.
 
 - `scripts/protect-main.sh` blocks direct pushes and force-pushes to `main`, and requires a PR with a
   passing check. It needs admin rights, and private repositories need a paid GitHub plan.
+- `.github/workflows/main-guard.yml` fails when a commit reaches `main` without a merged PR. It tells you afterwards
+  and can't block anything, so it matters most where `main` can't be protected. A commit message with `[skip ci]`
+  keeps it from running.
 - It does not stop an agent that acts under your GitHub account from merging a green PR. It requires
   no approvals, because GitHub doesn't let you approve your own PR.
 - `risk:critical` is a flag for you. It doesn't block merging.
-- Only you should apply `ready`, but an agent using your account could. Enforcing that, or real approvals,
-  takes a separate GitHub account or app for the agent.
+- Agents merge a PR or apply `ready` only when you ask for that one, in their conversation. That is a rule in
+  `CLAUDE.md`: an agent using your account could still do it. Enforcing it, or real approvals, takes a separate
+  GitHub account or app for the agent.
 - The deny rules in `.claude/settings.json` and the rules in `CLAUDE.md` cover merging and editing the
   checks. They are guardrails, not a security boundary: review the diff, including `scripts/`.
+- Threads in a Claude project don't read `.claude/settings.json`, so the deny rules don't apply there (see
+  `docs/cloud-setup.md`). Where they do apply, they also block a merge you asked for: do that one yourself.
 
 `grep -rnE 'TODO|OWNER/REPO' . --exclude-dir=.git` lists most of what's left.
 
