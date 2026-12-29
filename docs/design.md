@@ -6,7 +6,8 @@ values, not a library: build them with whatever the project uses.
 - **"This project"**, at the end, holds this project's choices and wins where it differs.
 - **Everything above it** is the same in every project and comes from
   [software-factory-template](https://github.com/julioct99/software-factory-template/blob/main/docs/design.md).
-  Change it only when the maintainer wants the change in all their projects.
+  Change it only when the maintainer wants the change in all their projects. A project gets later changes when
+  someone copies the shared part over again, so do that when the maintainer asks.
 - If something isn't covered, copy the closest existing screen. Don't invent a new pattern.
 
 ## Principles
@@ -91,7 +92,9 @@ for contrast. Define these once and use only the names. Never write a colour val
   because they also mean warning and error.
 - **Accent goes on** the main button, the current menu item, card titles, selected items and progress. Body
   text and large areas stay neutral.
-- **Tint**: the colour at `--tint` over the surface, for badges, icon tiles and the current menu item.
+- **Tint**, for badges, icon tiles and the current menu item: the colour mixed into `--card`, never into
+  transparent, so its text stays readable on any surface:
+  `color-mix(in srgb, var(--accent) var(--tint), var(--card))`.
 - **Never by colour alone**: add a word or an icon.
 
 ## Type
@@ -136,7 +139,7 @@ Fallbacks: `ui-serif, serif`, `system-ui, sans-serif` and `ui-monospace, monospa
   action goes below, full width.
 - **Cards** group related content: `--card`, 1 px border, 16 px padding (20 from 640), an accent label as
   title. Don't put a card inside a card.
-- **Grids** of cards: one column, two from 768, three from 1280.
+- **Grids** of cards: one column, two from 1024, three from 1280.
 - **Long flows**: numbered steps at the top, and an action bar that stays at the bottom: Back on the left, the
   next step on the right. Going back loses nothing.
 
@@ -237,7 +240,7 @@ Every list or screen that loads data needs all of these.
 - [ ] 360 px and 1280 px wide, in dark and in light
 - [ ] Loading, empty, no match and error states
 - [ ] By keyboard only: focus is always visible, and returns somewhere sensible when a dialog closes
-- [ ] No colour, size or font that isn't in this file
+- [ ] No colour, size or font that isn't in this file or an existing screen
 - [ ] One main button per view, and it says what it does
 
 ## This project

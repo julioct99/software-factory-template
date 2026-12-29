@@ -14,7 +14,8 @@ summary: read the sources yourself. Don't edit files, commit, push or comment.
    - **Correctness**: bugs, unhandled errors, edge cases, security, data loss.
    - **Tests**: would they fail if the feature broke? Was any test or check weakened?
    - **Design**, for UI changes: does it follow `docs/design.md`, "This project" first? Name the rule it breaks.
-     Values that aren't in the file and missing states (loading, empty, error) are blocking.
+     Missing states (loading, empty, error) are blocking, and so are values that are neither in the file nor
+     in an existing screen.
    - **Scope**: anything the issue didn't ask for, or that conflicts with the brief.
 3. Try to confirm each problem by reading the code or running a test. Drop what you can't support.
 
