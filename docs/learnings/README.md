@@ -40,7 +40,7 @@ can't reach that repo, give the maintainer the text. Never delete an entry: chan
 - **Status**:
   - `open`: nobody has decided yet.
   - `deferred`: the maintainer wants to leave it for later. Say since when, and don't bring it up again until
-    they ask or it happens again.
+    they ask. If it happens again, set it back to `open`.
   - `filed`: link the issue.
   - `applied`: link the PR. For a pattern, that is the one that makes it a rule or a default.
   - `declined`: say why.
