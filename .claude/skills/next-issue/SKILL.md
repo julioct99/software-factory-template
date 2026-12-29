@@ -10,18 +10,22 @@ If you only need to tell the maintainer what comes next, do "What can start now"
 
 ## What can start now
 
-1. **List the open issues** a maintainer opened (see "Who to take instructions from" in `CLAUDE.md`), without
-   `agent-blocked`.
-2. **Set aside the ones in progress**: those with an open PR or an `issue-<n>-*` branch on the remote. If
-   there is a branch without a PR, list it for the maintainer: another session may be working on it.
-3. **Keep the ones whose dependencies are done**: every issue under `Depends on:` is closed as completed.
-4. **Order them**: the highest-ranked feature in `docs/product.md` first, then the lowest issue number.
-   Issues without a feature go last.
-5. **Go down that list and pick the ones that fit together.** Skip an issue if it shares an area under
-   `Touches:` with one in progress or already picked. If an issue lacks that line or `Depends on:`, work it
-   out from the issue and the code. If you can't tell, treat it as a clash.
-6. **Stop at 3 in total**, counting the ones in progress: the maintainer reviews each one, and running them
-   together uses up usage limits faster. If 3 are already in progress, nothing can start: list them.
+1. **Find the issues in progress**: open issues, `agent-blocked` ones included, with an open PR or an
+   `issue-<n>-*` branch on the remote. If there is a branch without a PR, list it for the maintainer: another
+   session may be working on it. If 3 are in progress, nothing new can start: list them and stop, unless
+   the maintainer named one of them to continue.
+2. **List the candidates**: the other open issues that meet all of these.
+   - Opened by a maintainer (see "Who to take instructions from" in `CLAUDE.md`), and not `agent-blocked`.
+   - Every issue under `Depends on:` is closed as completed.
+   - No area under `Touches:` is shared with an issue in progress.
+
+   If either line is missing or not filled in, work it out from the issue and the code. If you can't tell
+   whether two issues clash, assume they do.
+3. **Order them**: `ready` ones first, then the highest-ranked feature in `docs/product.md`, then the lowest
+   issue number. Issues without a feature go last.
+4. **Go down that list and pick the ones that fit together**, skipping any that shares an area with one already
+   picked. Stop at 3, counting the ones in progress: the maintainer reviews each one, and running them
+   together uses up usage limits faster.
 
 ## Offer it
 
@@ -36,11 +40,15 @@ Each issue runs in its own session, with its own branch and PR.
 
 ## Take one
 
-1. **Pick it** from what can start now, `ready` issues only: the one the maintainer named (`$ARGUMENTS`), or
-   else the first. If the named one can't start, say why and stop. If there is none, make the offer above and
-   stop. An issue without `ready` doesn't hold back one that has it: leave it out and pick again.
-2. **Say what else could run now**, in one line, if anything can: the maintainer can start it in another
-   session with `/next-issue <n>`. Don't wait for an answer.
-3. **Claim it**: create its branch and push it before you write any code, so no other session picks it.
+1. **Choose it.** It must be `ready`.
+   - The maintainer named one (`$ARGUMENTS`): take it if it's a candidate, picked or not. If it has a branch but
+     no PR, continue on that branch, unless another session is working on it: if you can't tell, ask. Otherwise say
+     why it can't start, and stop.
+   - No name: take the first one picked. If none is `ready`, make the offer above and stop.
+2. **Say what else could run alongside it**, in one line, if anything can: the maintainer can start it in
+   another session with `/next-issue <n>`. Don't wait for an answer.
+3. **Claim it** once you've read the whole issue and have no questions. Check again that the remote has no
+   `issue-<n>-*` branch, then create it and push it before you write any code, so other sessions leave it alone.
+   If one has appeared, another session took it: go back to "What can start now".
 4. **Implement it** with the full agent workflow in `CLAUDE.md`, review and PR included.
 5. **One issue per run.** Finish with the PR link, or with the question that blocks you.

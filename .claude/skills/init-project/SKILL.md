@@ -84,5 +84,5 @@ Finish with a short list of what only the maintainer can do:
 - Run `./scripts/protect-main.sh` once CI has run.
 - Add any accounts, API keys or cloud settings the project needs.
 - Swap `needs-spec` for `ready` on the issues they approve, starting with the first round of the plan.
-- Run `/next-issue` to start building. If the first round has several issues, run it once for each, in
-  separate sessions.
+- Run `/next-issue` to start building. If the first round has several issues, start each in its own session
+  with `/next-issue <n>`, so that two sessions don't take the same one.
