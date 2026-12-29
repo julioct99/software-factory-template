@@ -217,9 +217,16 @@ Every list or screen that loads data needs all of these.
 
 ### Messages and badges
 
-- **Toast**, bottom right (bottom, full width on phones), for the result of an action whose effect is out of
-  sight. Success names the thing. Failure says why, and stays until dismissed.
-- **In place** for anything the person must act on or read again. Never only in a toast.
+- **Toast** whenever an action the person started finishes after a wait: saving, creating, deleting, importing,
+  sending. Show one for success and one for failure, even if the screen also changes.
+  - Bottom right, or along the bottom at full width on phones. It never covers the button just pressed.
+  - Success names the thing and goes away after 5 seconds, or 8 if it offers Undo.
+  - Failure says why, and stays until dismissed.
+  - One toast per action. For many items, one with the total: "12 tasks moved".
+- **No toast** for loading a page or a list, for what happens at once (opening, sorting, switching theme), or for
+  errors in a field.
+- **Also in place** when the person must act on it or read it again, such as a form that didn't save. A toast alone
+  isn't enough there.
 - **Badges**: label style, 4 px corners, tint background, one or two words. Green is good, orange needs a
   look, red is wrong, muted is off.
 - Announce results to screen readers (`role="status"`), and errors with `role="alert"`.
@@ -239,6 +246,7 @@ Every list or screen that loads data needs all of these.
 
 - [ ] 360 px and 1280 px wide, in dark and in light
 - [ ] Loading, empty, no match and error states
+- [ ] A toast when each action that waits finishes, for success and for failure
 - [ ] By keyboard only: focus is always visible, and returns somewhere sensible when a dialog closes
 - [ ] No colour, size or font that isn't in this file or an existing screen
 - [ ] One main button per view, and it says what it does
