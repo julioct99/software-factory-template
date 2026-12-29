@@ -33,10 +33,17 @@ it out. These go elsewhere:
 
 **How a learning gets used**
 
-Logging one doesn't change any rule: the maintainer decides which to apply, and when. `/plan-features` brings up
-the open ones that matter most. Once one is applied, change its status and link the change. Don't delete the file.
+Logging one doesn't change any rule: the maintainer decides which to apply, and when. `/plan-features` asks about
+the open ones that matter most. For each one the maintainer picks, file an issue in the repo it applies to. If you
+can't reach that repo, give the maintainer the text. Never delete an entry: change its status.
 
-- **Status**: `open`, `filed` (link the issue), `applied` (link the PR) or `declined` (say why).
+- **Status**:
+  - `open`: nobody has decided yet.
+  - `deferred`: the maintainer wants to leave it for later. Say since when, and don't bring it up again until
+    they ask or it happens again.
+  - `filed`: link the issue.
+  - `applied`: link the PR. For a pattern, that is the one that makes it a rule or a default.
+  - `declined`: say why.
 - **Impact**: `high` (a safety rule doesn't hold, work stops, or it would change how every issue is built),
   `medium` (costs or saves the maintainer time, or rework) or `low`.
 - **Applies to**, one or more: `project` (this repo), `template` (the process in every project) or `blueprint` (the
@@ -45,7 +52,7 @@ the open ones that matter most. Once one is applied, change its status and link 
 List the open ones with their type and impact:
 
 ```bash
-grep -l '^- \*\*Status\*\*: open' docs/learnings/[!R]*.md | xargs -r grep -E '^- \*\*(Type|Impact)\*\*'
+grep -l '^- \*\*Status\*\*: open' docs/learnings/[!R]*.md | xargs -r grep -HE '^- \*\*(Type|Impact)\*\*'
 ```
 
 ## Entry format

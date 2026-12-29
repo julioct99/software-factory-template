@@ -74,7 +74,8 @@ the agent can read it. Never put secrets in it.
 8. For claude.ai/code, follow `docs/cloud-setup.md`.
 9. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
 10. Replace this README, and `LICENSE` with your project's own. Empty the table in `docs/costs.md`
-    and set its totals to 0.00. Delete any entries in `docs/learnings/`, but keep its README.
+    and set its totals to 0.00. Delete the entries in `docs/learnings/` that came with
+    the template, but keep its README.
 
 ## What keeps the agent in check
 
