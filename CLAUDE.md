@@ -55,6 +55,16 @@ issues a maintainer opened: they can re-file someone else's.
   - **Slug**: 2–5 lowercase words from the issue title, hyphen-separated, ASCII only, no filler words.
   - **Already on the remote** (`git ls-remote --heads origin 'issue-<n>-*'`): fetch it and continue
     on it. Don't create a second branch for the same issue.
+- **Issues can run side by side** when neither depends on the other (`Depends on:`) and they share no area
+  (`Touches:`), at most 3 at once. While others are in progress:
+  - Stay inside the areas your issue names. If you need another one, check the issues in progress first. If
+    one of them touches it, ask as below.
+  - When another PR merges before yours, merge `origin/main` into your branch and run the checks again. Never
+    rebase or force-push. If both changed `docs/`, keep both sides and work out any totals again.
+  - Database changes go live one at a time: merge one, apply it and check it before the next one merges.
+- **Offer what comes next.** When a PR merges, or the maintainer asks what's next, follow "What can start now"
+  and "Offer it" in `.claude/skills/next-issue/SKILL.md`: the issues that can run together, or only the next
+  one.
 - **Read the whole issue first**, comments included. If the acceptance criteria are ambiguous or
   contradict the code, **ask instead of guessing**: comment on the issue with the specific question,
   add `agent-blocked` and stop. If `gh` isn't available, put the question in your final message.

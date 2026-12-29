@@ -9,6 +9,9 @@ Product prompt → `/init-project` → brief, setup PR and backlog. Then, for ea
 Issue (`needs-spec`) → specified (`ready`) → branch `issue-<n>-<slug>` → checks → PR → watched until
 merged. A human reviews and merges.
 
+Issues are planned in rounds. When several can be built without getting in each other's way, you're offered
+them together, up to 3, each in its own session. Otherwise you're offered only the next one.
+
 It assumes GitHub and Claude Code.
 
 ## Start a new project
@@ -25,8 +28,8 @@ It assumes GitHub and Claude Code.
 
 | | |
 |---|---|
-| `/next-issue` | Take the next `ready` issue to a PR, reviewed by a second agent first. One per run |
-| `/plan-features` | Turn the next features in the brief, or a new request, into issues |
+| `/next-issue` | Take the next `ready` issue to a PR, reviewed by a second agent first. One per run. It says what else can run alongside: start that in another session with `/next-issue <n>` |
+| `/plan-features` | Turn the next features in the brief, or a new request, into issues, in rounds that can be built side by side |
 | Design feedback | The agent records it in the project's `docs/design.md`, and asks whether to add it here for all projects |
 | `risk:critical` | CI adds it to PRs that touch `.github/critical-paths`: read those line by line |
 | `agent-blocked` | An agent has a question, or gave up after 3 attempts |

@@ -26,4 +26,9 @@ assignees: ''
 
 ## Notes / hints
 
+<!-- Depends on: issues that must be finished first, such as "#4, #5".
+Touches: areas another issue could clash with (a screen, a shared component, a database table), or none.
+Issues that share an area don't run at the same time. -->
+
 Depends on: none
+Touches: …
