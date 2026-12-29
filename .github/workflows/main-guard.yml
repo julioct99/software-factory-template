@@ -1,0 +1,29 @@
+name: Main guard
+
+# Reports commits that reached main without a PR. It runs after the push, so it can't block one: use
+# scripts/protect-main.sh for that where your GitHub plan allows it.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  guard:
+    name: Came from a PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - run: ./scripts/check-main-push.sh "$REPO" "$BEFORE" "$AFTER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}

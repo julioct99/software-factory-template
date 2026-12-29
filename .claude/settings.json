@@ -28,6 +28,7 @@
       "Bash(gh pr checks:*)",
       "Bash(gh pr create:*)",
       "Bash(./scripts/create-labels.sh:*)",
+      "Bash(./scripts/create-issue.sh:*)",
       "Bash(./scripts/metrics.sh:*)"
     ],
     "deny": [

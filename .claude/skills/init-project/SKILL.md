@@ -26,6 +26,7 @@ checks, no pushing to `main`, no merging.
 - If `origin` is the `software-factory-template` repo itself, say so and stop.
 - If `docs/product.md` no longer contains `TODO`, the project is already initialized. Look at which
   phases are done (brief, setup PR, issues), say what you found, and ask before continuing.
+- Look up whether the repo is public or private: `gh api repos/OWNER/REPO --jq .visibility`.
 
 ## 1. Blueprint (optional)
 
@@ -66,7 +67,22 @@ If it has a user interface, say where its design comes from: the blueprint's gui
 "This project" in `docs/design.md`, such as the accent colour. Without them, propose a look for that section:
 colours, fonts, layout and the main patterns.
 
-**STOP.** Show the brief, the questions and the setup. Wait for the maintainer's approval. If the repo
+Also settle these now, because they are hard to add later:
+
+- **Protection of `main`**: GitHub only protects branches in a private repo on a paid plan. If the repo is private,
+  ask which plan they have. On a free plan, say plainly what is lost: nothing stops a direct push to `main` or a
+  merge with failing checks. `.github/workflows/main-guard.yml` reports a direct push only afterwards. The options
+  are to accept that, to make the repo public, or to upgrade.
+- **How agents try things**: with sign-in, how an agent gets an account to test with. With a database, how a change
+  is tried before it goes live. Offer a separate test database or project if the budget allows it. Otherwise say what
+  can't be tried before merging, and that the maintainer will be the first to do it.
+- **Manual steps**: check what your tools can really do in each service, such as linking the repo to the host or
+  changing sign-in settings. List what only the maintainer can do, with a link and the reason for each.
+- **Network access**, in cloud sessions: every host the project needs, in one list: the live site, its previews, the
+  database and any API. A leading `*.` covers all subdomains, but on a shared host such as `*.example-host.app` that
+  includes other people's sites: say so, and let the maintainer choose.
+
+**STOP.** Show the brief, the questions, the setup and the manual steps. Wait for the maintainer's approval. If the repo
 is public, remind them that the brief will be too.
 
 ## 3. Setup PR
@@ -83,7 +99,8 @@ On a branch `init-project` from an up-to-date `main`:
    structure and conventions, and the working style. If this repo is public and the blueprint is private, write
    "private, ask the maintainer" instead of its name.
 6. Add the stack's everyday commands to `allow` in `.claude/settings.json`. Never remove a `deny` rule.
-7. Add the package ecosystem to `.github/dependabot.yml`, and build output to `.gitignore`.
+7. Add the package ecosystem to `.github/dependabot.yml`, and build output to `.gitignore`. Add an `ignore` rule for
+   major updates of packages that must match the runtime's version, such as `@types/node` for Node.
 8. Adjust `.github/critical-paths` to where this project's risky code will live.
 9. Fill in "This project" in `docs/design.md` with the approved look, and build the skeleton with its values.
    If the blueprint has a `design.md`, copy it word for word in place of everything above that section.
@@ -93,7 +110,11 @@ On a branch `init-project` from an up-to-date `main`:
     the template, and set the totals to 0.00. Also delete the entries in `docs/learnings/` that came with
     the template, but keep its `README.md` and what you logged during this setup.
 
-Run `./scripts/setup.sh` and `./scripts/check.sh` until both pass, then push and open the PR.
+Write the approved answers from phase 2 where agents will find them: how to try things in "Testing" in
+`CLAUDE.md`, the hosts in `docs/cloud-setup.md`.
+
+Run `./scripts/setup.sh` and `./scripts/check.sh` until both pass, and push. Get an independent review from the
+`pr-reviewer` agent: there is no issue, so point it to the approved brief and this phase. Then open the PR.
 
 ## 4. Backlog
 
@@ -105,8 +126,8 @@ the smallest set of features that delivers the brief's main goal. Leave later fe
 Finish with a short list of what only the maintainer can do:
 
 - Review and merge the setup PR.
-- Run `./scripts/protect-main.sh` once CI has run.
-- Add any accounts, API keys or cloud settings the project needs.
+- Run `./scripts/protect-main.sh` once CI has run. Leave this out if their plan doesn't allow it.
+- Do the manual steps from phase 2 that are still open, with their links, and allow the hosts in one go.
 - Swap `needs-spec` for `ready` on the issues they approve, starting with the first round of the plan.
 - Run `/next-issue` to start building. If the first round has several issues, start each in its own session
   with `/next-issue <n>`, so that two sessions don't take the same one.

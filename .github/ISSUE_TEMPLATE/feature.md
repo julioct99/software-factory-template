@@ -22,6 +22,10 @@ assignees: ''
 - [ ] Tests added or updated
 - [ ] `./scripts/check.sh` passes
 
+## How to try it
+
+<!-- Two or three steps for the maintainer, and where: the preview, or the live site once merged. -->
+
 ## Out of scope
 
 ## Notes / hints

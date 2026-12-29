@@ -98,7 +98,7 @@ Before the next step, make the branch it builds on, `workstream-<n>-<n>` with th
   threads, so it agrees on the issues and starts the first step.
   - When a PR is stable, its thread messages the coordinator. Once the whole step is stable, the coordinator starts
     the next one. Each new thread gets: its issue, the branch or branches below, their PRs, the whole list, its hard
-    blockers, and the maintainer's message that approved it, attached. Ask it to follow this file from "Build them".
+    blockers, and the maintainer's message that approved it, attached, with the list they were answering. Ask it to follow this file from "Build them".
   - After a block, the thread for the next issue makes and updates the combined branch. If the next step is a block
     too, the thread for its first issue does, before the others start.
   - Each thread watches its own PR until it's merged, and updates its own branch. PR events reach only the thread that
