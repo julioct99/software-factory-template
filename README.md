@@ -4,6 +4,8 @@ A stack-agnostic starting point for repositories where an agent takes GitHub iss
 
 ## The loop
 
+Product prompt → `/init-project` → brief, setup PR and backlog. Then, for each issue:
+
 Issue (`needs-spec`) → specified (`ready`) → branch `issue-<n>-<slug>` → checks → PR → watched until
 merged. A human reviews and merges.
 
@@ -11,7 +13,19 @@ It assumes GitHub and Claude Code.
 
 ## Start a new project
 
-1. Create a repository with **Use this template**.
+1. Create a repository with **Use this template** and open it in Claude Code.
+2. Run `/init-project` followed by your product prompt: the problem, who it's for, goals, desired
+   features, and any constraints. Write it as a product owner; no technical detail needed.
+3. Answer its questions, and approve the brief, the stack and the issue list. It stops for each.
+4. Review and merge the setup PR.
+5. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
+6. Swap `needs-spec` for `ready` on the issues you want built.
+
+The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/cloud-setup.md`.
+
+### Or set it up by hand
+
+1. Fill in `docs/product.md`.
 2. Fill in `scripts/setup.sh` (install dependencies) and `scripts/check.sh` (lint, test, build).
    CI fails until `check.sh` is filled in.
 3. Add your toolchain step to `.github/workflows/ci.yml`.
