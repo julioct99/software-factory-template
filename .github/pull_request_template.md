@@ -1,0 +1,27 @@
+Closes #
+
+## Overview
+
+<!--
+What the change does and why, in plain language, from the user's or product's point of view:
+2–4 sentences. No implementation detail: no file, function or endpoint names, no code formatting.
+-->
+
+## Summary
+
+<!-- The technical changes, in a few bullets. -->
+
+-
+
+## How it was tested
+
+- [ ] `./scripts/check.sh` passes
+- [ ] New or updated tests: <!-- list them, or say why none -->
+
+## Screenshots
+
+<!-- UI changes only. Delete this section otherwise. -->
+
+## Follow-ups / open questions
+
+-

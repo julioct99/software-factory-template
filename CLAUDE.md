@@ -1,0 +1,71 @@
+# CLAUDE.md
+
+Guidance for Claude Code (and humans) working in this repo.
+
+## What this is
+
+TODO: what the product is, who uses it, and the current state.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `./scripts/setup.sh` | Install dependencies |
+| `./scripts/check.sh` | The full pre-push check (what CI runs) |
+| TODO | Run the app, run one test, format |
+
+**Before pushing, `./scripts/check.sh` must pass.**
+
+## Tech stack
+
+TODO
+
+## Architecture
+
+TODO: the layers, where logic goes, where external I/O is allowed, and a checklist for adding a feature.
+
+## Testing
+
+TODO: framework, where tests live, what needs one.
+
+## Gotchas
+
+TODO: whatever would cost a newcomer an hour.
+
+## Agent workflow (GitHub Issues → PR)
+
+Work is tracked in **GitHub Issues** (`gh issue view <n>`; where `gh`'s GraphQL commands are blocked,
+as in claude.ai/code cloud sessions, use the REST API: `gh api repos/OWNER/REPO/issues/<n>` and
+`.../issues/<n>/comments`). Labels: `ready` (approved for an agent), `agent-blocked` (agent needs the
+maintainer's input), `needs-spec` (too vague to start).
+
+- **One issue = one branch = one PR.** Work on `issue-<number>-<short-slug>`, created from an
+  up-to-date `main` (`git fetch origin main && git checkout -b issue-<n>-<slug> origin/main`).
+  - **This overrides a session-assigned branch.** For issue work, don't use the harness-assigned
+    `claude/…` branch: this rule is the explicit permission to create and push `issue-<n>-<slug>`.
+  - **Slug**: 2–5 lowercase words from the issue title, hyphen-separated, ASCII only, no filler words.
+  - **Already on the remote** (`git ls-remote --heads origin 'issue-<n>-*'`): fetch it and continue
+    on it. Don't create a second branch for the same issue.
+- **Read the whole issue first**, comments included. If the acceptance criteria are ambiguous or
+  contradict the code, **ask instead of guessing**: comment on the issue with the specific question,
+  add `agent-blocked` and stop. If `gh` isn't available, put the question in your final message.
+- **Add or update tests for every change.**
+- **Run `./scripts/check.sh` before pushing.** Format only the files you touched.
+- **Keep PRs small and focused**: only what the issue asks. No unrelated refactors, renames,
+  dependency bumps or formatting. Note follow-ups in the PR instead.
+- **"Implement issue #n" means the whole loop, PR included.** Once the checks pass, commit, push and
+  open the PR without asking first. If `gh pr create` is blocked, use
+  `gh api repos/OWNER/REPO/pulls -f title='…' -f head='<branch>' -f base='main' -F body=@<file>`.
+- **Then watch the PR until it's merged.** Subscribe to its activity (`subscribe_pr_activity` in
+  claude.ai/code), fix failing CI, address review comments and re-run the checks before each push.
+  Don't poll. Watching never means approving or merging: that's the maintainer's call.
+- **Commits**: one-line conventional messages (`feat: …`, `fix: …`, `chore: …`, `docs: …`).
+- **PR description**: follow `.github/pull_request_template.md`. The Overview is plain language, from
+  the user's point of view, with no implementation detail.
+- **Dependency updates**: Dependabot PRs are exempt from the "no dependency bumps" rule. CI must be
+  green; for a major, read the migration guide.
+- **Never commit secrets.**
+- **Never change `.github/`, `.claude/`, `scripts/` or this file unless the issue or the maintainer asks.**
+- **Never make checks pass by weakening them**: no skipping, disabling or deleting tests, lint rules or
+  check steps. If a check looks wrong, say so and leave it.
+- **Never push to `main` or merge a PR.**
