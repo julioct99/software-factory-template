@@ -18,7 +18,8 @@ It assumes GitHub and Claude Code.
 
 1. Create a repository with **Use this template** and open it in Claude Code.
 2. Run `/init-project` followed by your product prompt: the problem, who it's for, goals, desired
-   features, and any constraints. Write it as a product owner; no technical detail needed.
+   features, and any constraints. Write it as a product owner; no technical detail needed. If you have a
+   blueprint (see below), name its repository too.
 3. Answer its questions, and approve the brief, the stack and the issue list. It stops for each.
 4. Review and merge the setup PR.
 5. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
@@ -30,18 +31,34 @@ It assumes GitHub and Claude Code.
 |---|---|
 | `/next-issue` | Take the next `ready` issue to a PR, reviewed by a second agent first. One per run. It says what else can run alongside: start that in another session with `/next-issue <n>` |
 | `/plan-features` | Turn the next features in the brief, or a new request, into issues, in rounds that can be built side by side |
-| Design feedback | The agent records it in the project's `docs/design.md`, and asks whether to add it here for all projects |
+| Design feedback | The agent records it in the project's `docs/design.md`, and asks whether to add it to your blueprint, for all projects |
 | `risk:critical` | CI adds it to PRs that touch `.github/critical-paths`: read those line by line |
 | `agent-blocked` | An agent has a question, or gave up after 3 attempts |
 | `./scripts/metrics.sh OWNER/REPO` | PRs merged with no later commits, time to merge, issues that got blocked |
 | [`docs/costs.md`](docs/costs.md) | What each issue and the work around them cost, and how much used credits, as an estimate |
 
-The brief lives in `docs/product.md`, and the design rules shared by all projects in `docs/design.md`. For
-claude.ai/code, also follow `docs/cloud-setup.md`.
+The brief lives in `docs/product.md`, and the design rules in `docs/design.md`. For claude.ai/code, also follow
+`docs/cloud-setup.md`.
+
+### Your blueprint (optional)
+
+This template is about how to build. What you like to build with goes in a repository of your own, private if
+you want, with a `README.md` and any of these files:
+
+| File | Your defaults for |
+|---|---|
+| `stack.md` | Technology, code structure and conventions |
+| `design.md` | How screens look, behave and read, the same in every project |
+| `product.md` | What you expect from any product |
+| `working-style.md` | How you like to work with agents |
+
+`/init-project` reads it, proposes what fits, and copies what you approve into the new project. The project can
+always differ, and doesn't need the blueprint afterwards. In claude.ai/code, add the blueprint to the session so
+the agent can read it. Never put secrets in it.
 
 ### Or set it up by hand
 
-1. Fill in `docs/product.md`, and "This project" in `docs/design.md`.
+1. Fill in `docs/product.md`, and "This project" in `docs/design.md`. If you have a blueprint, copy its files in.
 2. Fill in `scripts/setup.sh` (install dependencies) and `scripts/check.sh` (lint, test, build).
 3. Add your toolchain step to `.github/workflows/ci.yml`.
 4. Replace every `TODO` in `CLAUDE.md`, and `OWNER/REPO` in `.claude/settings.json`.
