@@ -37,10 +37,14 @@ $ARGUMENTS
    - Group them into rounds. A round holds issues that can run together, at most 3, and starts when the
      ones it depends on or clashes with are done.
 5. **STOP.** Show the plan round by round: title, one-line outcome, dependencies, areas. Say which rounds
-   run in parallel, and why the others can't. Wait for approval.
+   run in parallel, and why the others can't. If `docs/learnings/` has `open` entries, also name up to 3 worth
+   applying, by impact and how often they were seen, and ask separately which ones to apply: approving the plan
+   doesn't approve them. Wait for approval.
 6. Create the labels if any are missing (`./scripts/create-labels.sh OWNER/REPO`), then the issues in
    dependency order, all labelled `needs-spec`. Check existing titles first, so a second run creates no
    duplicates. **Never apply `ready`**: that is the maintainer's approval to start work.
 7. Add the issue numbers, and any approved brief change, to `docs/product.md`: in the setup PR if it's
    still open, otherwise in a small PR from a `plan-<slug>` branch.
-8. Tell the maintainer which issues to mark `ready` first: the first round, and only that one.
+8. Record the maintainer's answer on each learning you named, in the same PR as step 7, as "How a learning gets
+   used" in `docs/learnings/README.md` describes.
+9. Tell the maintainer which issues to mark `ready` first: the first round, and only that one.

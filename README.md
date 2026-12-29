@@ -32,6 +32,7 @@ It assumes GitHub and Claude Code.
 | `/next-issue` | Take the next `ready` issue to a PR, reviewed by a second agent first. One per run. It says what else can run alongside: start that in another session with `/next-issue <n>` |
 | `/plan-features` | Turn the next features in the brief, or a new request, into issues, in rounds that can be built side by side |
 | Design feedback | The agent records it in the project's `docs/design.md`, and asks whether to add it to your blueprint, for all projects |
+| [`docs/learnings/`](docs/learnings/README.md) | What agents learned while building: what got in the way, what worked and what they found out. You decide which ones become a change to the project, this template or your blueprint |
 | `risk:critical` | CI adds it to PRs that touch `.github/critical-paths`: read those line by line |
 | `agent-blocked` | An agent has a question, or gave up after 3 attempts |
 | `./scripts/metrics.sh OWNER/REPO` | PRs merged with no later commits, time to merge, issues that got blocked |
@@ -73,7 +74,8 @@ the agent can read it. Never put secrets in it.
 8. For claude.ai/code, follow `docs/cloud-setup.md`.
 9. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
 10. Replace this README, and `LICENSE` with your project's own. Empty the table in `docs/costs.md`
-    and set its totals to 0.00.
+    and set its totals to 0.00. Delete the entries in `docs/learnings/` that came with
+    the template, but keep its README.
 
 ## What keeps the agent in check
 

@@ -17,6 +17,7 @@ What the change does and why, in plain language, from the user's or product's po
 
 - [ ] `./scripts/check.sh` passes
 - [ ] `docs/product.md` is up to date, or not affected
+- [ ] New learnings are in `docs/learnings/`, or there are none
 - [ ] New or updated tests: <!-- list them, or say why none -->
 
 ## Independent review
