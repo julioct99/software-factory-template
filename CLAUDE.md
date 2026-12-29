@@ -6,7 +6,8 @@ Guidance for Claude Code (and humans) working in this repo.
 
 TODO: what the product is, who uses it, and the current state.
 
-Goals, features and non-goals are in [`docs/product.md`](docs/product.md).
+Goals, features and non-goals are in [`docs/product.md`](docs/product.md). How screens look, behave and
+read is in [`docs/design.md`](docs/design.md).
 
 ## Commands
 
@@ -62,6 +63,12 @@ issues a maintainer opened: they can re-file someone else's.
 - **Keep `docs/product.md` current, in the same PR.** Update the feature's status (`shipped` once its last
   issue is done), and record product decisions and new open questions. Changing goals, non-goals,
   constraints or the feature list needs the maintainer's OK: propose it in the issue.
+- **Follow [`docs/design.md`](docs/design.md) for any UI change.** When the maintainer gives feedback on how
+  something looks, behaves or reads, fix it and also write it down, in the same PR, as a rule with exact
+  values under "This project" there. Skip that only if it could never apply to another screen. Then **ask
+  once whether it should apply to all projects**. If yes, move the rule up into the shared part and open a PR
+  with the same change to `docs/design.md` in `julioct99/software-factory-template`. That repo is public, so
+  leave out anything private from this project. If you can't open that PR, say so in your final message.
 - **Record what finished work cost.** Before opening a PR, update
   [`docs/costs.md`](docs/costs.md) as it describes: merged PRs, work without a PR, and the totals.
   Don't add the PR you're opening.

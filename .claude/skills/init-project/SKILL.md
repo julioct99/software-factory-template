@@ -42,7 +42,8 @@ recommended answer for each. Smaller gaps stay as `(assumed)`.
 
 In the same message, propose the technical setup: stack, layers, test approach, where it runs, and one
 line of reasoning for each. Prefer the simplest setup that meets the brief, and name any cost, account
-or API key it needs.
+or API key it needs. If it has a user interface, say it will follow `docs/design.md`, and propose what goes
+under "This project" there, such as the accent colour.
 
 **STOP.** Show the brief, the questions and the setup. Wait for the maintainer's approval. If the repo
 is public, remind them that the brief will be too.
@@ -61,8 +62,11 @@ On a branch `init-project` from an up-to-date `main`:
 6. Add the stack's everyday commands to `allow` in `.claude/settings.json`. Never remove a `deny` rule.
 7. Add the package ecosystem to `.github/dependabot.yml`, and build output to `.gitignore`.
 8. Adjust `.github/critical-paths` to where this project's risky code will live.
-9. Replace `README.md` with the project's own. Leave `LICENSE` for the maintainer and mention it.
-10. If the table in `docs/costs.md` has rows besides the totals, delete them, because they belong to
+9. Fill in "This project" in `docs/design.md` with the approved look, and build the skeleton with its values.
+   Leave the shared part as it is. If the project has no user interface, delete the file and every mention
+   of it.
+10. Replace `README.md` with the project's own. Leave `LICENSE` for the maintainer and mention it.
+11. If the table in `docs/costs.md` has rows besides the totals, delete them, because they belong to
     the template, and set the totals to 0.00.
 
 Run `./scripts/setup.sh` and `./scripts/check.sh` until both pass, then push and open the PR.
