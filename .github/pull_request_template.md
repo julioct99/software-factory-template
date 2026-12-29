@@ -19,6 +19,10 @@ What the change does and why, in plain language, from the user's or product's po
 - [ ] `docs/product.md` is up to date, or not affected
 - [ ] New or updated tests: <!-- list them, or say why none -->
 
+## Independent review
+
+<!-- The pr-reviewer verdict, and anything left open. -->
+
 ## Screenshots
 
 <!-- UI changes only. Delete this section otherwise. -->

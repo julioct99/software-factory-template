@@ -21,6 +21,16 @@ It assumes GitHub and Claude Code.
 5. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
 6. Swap `needs-spec` for `ready` on the issues you want built.
 
+## Day to day
+
+| | |
+|---|---|
+| `/next-issue` | Take the next `ready` issue to a PR, reviewed by a second agent first. One per run |
+| `/plan-features` | Turn the next features in the brief, or a new request, into issues |
+| `risk:critical` | CI adds it to PRs that touch `.github/critical-paths`: read those line by line |
+| `agent-blocked` | An agent has a question, or gave up after 3 attempts |
+| `./scripts/metrics.sh OWNER/REPO` | PRs merged with no later commits, time to merge, issues that got blocked |
+
 The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/cloud-setup.md`.
 
 ### Or set it up by hand
@@ -32,7 +42,8 @@ The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/clou
 4. Replace every `TODO` in `CLAUDE.md`, and `OWNER/REPO` in `.claude/settings.json`.
 5. Add your tools to the `allow` list in `.claude/settings.json`.
 6. Create the labels: `./scripts/create-labels.sh OWNER/REPO` (templates don't copy labels).
-7. Add your package ecosystem to `.github/dependabot.yml`.
+7. Add your package ecosystem to `.github/dependabot.yml`, and your risky paths to
+   `.github/critical-paths`.
 8. For claude.ai/code, follow `docs/cloud-setup.md`.
 9. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
 10. Replace this README, and `LICENSE` with your project's own.
@@ -43,6 +54,9 @@ The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/clou
   passing check. It needs admin rights, and private repositories need a paid GitHub plan.
 - It does not stop an agent that acts under your GitHub account from merging a green PR. It requires
   no approvals, because GitHub doesn't let you approve your own PR.
+- `risk:critical` is a flag for you. It doesn't block merging.
+- Only you should apply `ready`, but an agent using your account could. Enforcing that, or real approvals,
+  takes a separate GitHub account or app for the agent.
 - The deny rules in `.claude/settings.json` and the rules in `CLAUDE.md` cover merging and editing the
   checks. They are guardrails, not a security boundary: review the diff, including `scripts/`.
 

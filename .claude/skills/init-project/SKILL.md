@@ -60,27 +60,15 @@ On a branch `init-project` from an up-to-date `main`:
    In script usage comments, leave `OWNER/REPO` as it is.
 6. Add the stack's everyday commands to `allow` in `.claude/settings.json`. Never remove a `deny` rule.
 7. Add the package ecosystem to `.github/dependabot.yml`, and build output to `.gitignore`.
-8. Replace `README.md` with the project's own. Leave `LICENSE` for the maintainer and mention it.
+8. Adjust `.github/critical-paths` to where this project's risky code will live.
+9. Replace `README.md` with the project's own. Leave `LICENSE` for the maintainer and mention it.
 
 Run `./scripts/setup.sh` and `./scripts/check.sh` until both pass, then push and open the PR.
 
 ## 3. Backlog
 
-Draft the issues for the first usable version: the smallest set of features that delivers the brief's
-main goal. Leave later features in the brief.
-
-- Follow `.github/ISSUE_TEMPLATE/feature.md`. One issue = one small PR.
-- Prefer thin end-to-end slices over layers ("save one entry", not "build the database").
-- Acceptance criteria must be checkable by a test or by a concrete manual step.
-- Under "Notes / hints", name the feature it comes from and the issues it depends on.
-- If something is undecided, write the question in the issue instead of picking an answer.
-
-**STOP.** Show the ordered list: title, one-line outcome, dependencies. Wait for approval.
-
-Then create the labels if they are missing (`./scripts/create-labels.sh`) and create the issues in
-dependency order, all labelled `needs-spec`. Check existing titles first, so a second run creates no
-duplicates. Add the issue numbers to the feature table in `docs/product.md`, in the setup PR if it's still
-open, otherwise in a small PR of its own. **Never apply `ready`**: that is the maintainer's approval to start work.
+Follow `.claude/skills/plan-features/SKILL.md`, its STOP included. The scope is the first usable version:
+the smallest set of features that delivers the brief's main goal. Leave later features in the brief.
 
 ## 4. Hand over
 
@@ -90,3 +78,4 @@ Finish with a short list of what only the maintainer can do:
 - Run `./scripts/protect-main.sh` once CI has run.
 - Add any accounts, API keys or cloud settings the project needs.
 - Swap `needs-spec` for `ready` on the issues they approve, starting with those with no dependencies.
+- Run `/next-issue` to start building.

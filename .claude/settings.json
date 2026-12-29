@@ -15,7 +15,19 @@
       "Bash(gh issue view:*)",
       "Bash(gh pr view:*)",
       "Bash(git push -u origin issue-*)",
-      "Bash(git push -u origin init-project)"
+      "Bash(git push -u origin init-project)",
+      "Bash(git push -u origin plan-*)",
+      "Bash(git ls-remote:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh issue create:*)",
+      "Bash(gh issue comment:*)",
+      "Bash(gh issue edit * --add-label agent-blocked)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr create:*)",
+      "Bash(./scripts/create-labels.sh:*)",
+      "Bash(./scripts/metrics.sh:*)"
     ],
     "deny": [
       "Bash(git push --force:*)",
@@ -28,6 +40,8 @@
       "Bash(gh api *DELETE*)",
       "Bash(git push * main)",
       "Bash(git push *:main*)",
+      "Bash(gh issue create * --label ready*)",
+      "Bash(gh issue edit * --add-label ready*)",
       "Bash(gh pr merge:*)",
       "Bash(gh api */merge*)",
       "Bash(gh api *auto_merge*)"
