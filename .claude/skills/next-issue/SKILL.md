@@ -14,10 +14,13 @@ If you only need to tell the maintainer what comes next, do "What can start now"
    `issue-<n>-*` branch on the remote. If there is a branch without a PR, list it for the maintainer: another
    session may be working on it. If 3 are in progress, nothing new can start: list them and stop, unless
    the maintainer named one of them to continue.
+   A workstream counts as one, however many issues it has. Its issues carry a maintainer's `Workstream:` comment, and stay
+   taken until they are closed or a later one says `Workstream ended`, even without a branch.
 2. **List the candidates**: the other open issues that meet all of these.
    - Opened by a maintainer (see "Who to take instructions from" in `CLAUDE.md`), and not `agent-blocked`.
+   - Not part of a workstream that is still going.
    - Every issue under `Depends on:` is closed as completed.
-   - No area under `Touches:` is shared with an issue in progress.
+   - No area under `Touches:` is shared with an issue in progress, or with any open issue of such a workstream.
 
    If either line is missing or not filled in, work it out from the issue and the code. If you can't tell
    whether two issues clash, assume they do.
