@@ -21,12 +21,26 @@ $ARGUMENTS
    - One issue = one small PR. Prefer thin end-to-end slices over layers ("save one entry", not "build
      the database").
    - Acceptance criteria must be checkable by a test or by a concrete manual step.
-   - Fill in `Depends on:` with issue numbers, or `none`. Name the feature under "Notes / hints".
+   - Name the feature under "Notes / hints".
    - If something is undecided, write the question in the issue instead of picking an answer.
-4. **STOP.** Show the ordered list: title, one-line outcome, dependencies. Wait for approval.
-5. Create the labels if any are missing (`./scripts/create-labels.sh OWNER/REPO`), then the issues in
+4. Plan the sequence, so that as much as possible can be built side by side:
+   - `Depends on:` lists the issues that must be finished first, or `none`. Only real needs: a preferred
+     order is not a dependency.
+   - `Touches:` lists the areas the issue changes that another issue could clash with: a screen, a shared
+     component, a database table. Use the same short names in every issue, and reuse those in open issues.
+     Leave out the files every PR edits, such as `docs/`.
+   - Two issues can run in parallel only if neither depends on the other, directly or through others, and
+     they share no area.
+   - If several issues need the same groundwork, such as a table or a screen's layout, put it in the first
+     one, so the rest don't have to change it. Move the lines between issues where that removes a clash, but
+     keep each one a slice the user can notice.
+   - Group them into rounds. A round holds issues that can run together, at most 3, and starts when the
+     ones it depends on or clashes with are done.
+5. **STOP.** Show the plan round by round: title, one-line outcome, dependencies, areas. Say which rounds
+   run in parallel, and why the others can't. Wait for approval.
+6. Create the labels if any are missing (`./scripts/create-labels.sh OWNER/REPO`), then the issues in
    dependency order, all labelled `needs-spec`. Check existing titles first, so a second run creates no
    duplicates. **Never apply `ready`**: that is the maintainer's approval to start work.
-6. Add the issue numbers, and any approved brief change, to `docs/product.md`: in the setup PR if it's
+7. Add the issue numbers, and any approved brief change, to `docs/product.md`: in the setup PR if it's
    still open, otherwise in a small PR from a `plan-<slug>` branch.
-7. Tell the maintainer which issues to mark `ready` first.
+8. Tell the maintainer which issues to mark `ready` first: the first round, and only that one.
