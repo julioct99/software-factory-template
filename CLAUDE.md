@@ -71,7 +71,8 @@ issues a maintainer opened: they can re-file someone else's.
   - Database changes go live one at a time: merge one, apply it and check it before the next one merges.
 - **A workstream builds issues in a row without waiting for merges.** When the maintainer asks for one, such as
   "start a workstream for the next 3 tasks", follow `.claude/skills/workstream/SKILL.md`. They choose how many issues
-  each time. Branches are stacked instead of starting from `main`, and the maintainer's yes to the listed issues
+  each time. Issues that can run side by side are built as one step, within the limit of 3 above. Branches are
+  stacked instead of starting from `main`, and the maintainer's yes to the listed issues
   stands in for `ready`. Say what is hard-blocked by an earlier issue at the top of the PR and of your plan.
 - **Offer what comes next.** When a PR merges, or the maintainer asks what's next, follow "What can start now"
   and "Offer it" in `.claude/skills/next-issue/SKILL.md`: the issues that can run together, or only the next
