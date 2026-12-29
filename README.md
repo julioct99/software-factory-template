@@ -27,16 +27,18 @@ It assumes GitHub and Claude Code.
 |---|---|
 | `/next-issue` | Take the next `ready` issue to a PR, reviewed by a second agent first. One per run |
 | `/plan-features` | Turn the next features in the brief, or a new request, into issues |
+| Design feedback | The agent records it in the project's `docs/design.md`, and asks whether to add it here for all projects |
 | `risk:critical` | CI adds it to PRs that touch `.github/critical-paths`: read those line by line |
 | `agent-blocked` | An agent has a question, or gave up after 3 attempts |
 | `./scripts/metrics.sh OWNER/REPO` | PRs merged with no later commits, time to merge, issues that got blocked |
 | [`docs/costs.md`](docs/costs.md) | What each issue and the work around them cost, and how much used credits, as an estimate |
 
-The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/cloud-setup.md`.
+The brief lives in `docs/product.md`, and the design rules shared by all projects in `docs/design.md`. For
+claude.ai/code, also follow `docs/cloud-setup.md`.
 
 ### Or set it up by hand
 
-1. Fill in `docs/product.md`.
+1. Fill in `docs/product.md`, and "This project" in `docs/design.md`.
 2. Fill in `scripts/setup.sh` (install dependencies) and `scripts/check.sh` (lint, test, build).
 3. Add your toolchain step to `.github/workflows/ci.yml`.
 4. Replace every `TODO` in `CLAUDE.md`, and `OWNER/REPO` in `.claude/settings.json`.
