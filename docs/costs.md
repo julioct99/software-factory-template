@@ -12,6 +12,7 @@ and add them.
 - Leave out open PRs, PRs whose session is still working, and Dependabot's.
 - An issue that took several sessions gets a row for each.
 - If two PRs add the same row, keep one.
+- Keep **Total** as the last row, and update it with the command below every time you edit the table.
 
 **Where the figure comes from**
 
@@ -25,9 +26,10 @@ and add them.
 
 | Work | PRs | Estimated cost (USD) |
 |---|---|---|
+| **Total** | | **0.00** |
 
-Add them up:
+This prints the total, without counting the Total row or `unknown` costs:
 
 ```bash
-awk -F'|' '$4+0 {t+=$4} END {printf "%.2f\n", t}' docs/costs.md
+awk -F'|' '!/\*\*Total\*\*/ && $4+0 {t+=$4} END {printf "%.2f\n", t}' docs/costs.md
 ```

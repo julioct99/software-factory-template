@@ -46,7 +46,8 @@ The brief lives in `docs/product.md`. For claude.ai/code, also follow `docs/clou
    `.github/critical-paths`.
 8. For claude.ai/code, follow `docs/cloud-setup.md`.
 9. Protect `main`, after CI has run once: `./scripts/protect-main.sh OWNER/REPO`.
-10. Replace this README, and `LICENSE` with your project's own. Empty the table in `docs/costs.md`.
+10. Replace this README, and `LICENSE` with your project's own. Empty the table in `docs/costs.md`
+    and set its Total to 0.00.
 
 ## What keeps the agent in check
 
