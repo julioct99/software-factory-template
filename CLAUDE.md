@@ -6,7 +6,8 @@ Guidance for Claude Code (and humans) working in this repo.
 
 TODO: what the product is, who uses it, and the current state.
 
-**Blueprint**: TODO: `OWNER/NAME` of the maintainer's repo of defaults for all their projects, or "none".
+**Blueprint**: TODO: `OWNER/NAME` of the maintainer's repo of defaults for all their projects, or "none". It's
+optional: with "none", skip every rule here about the blueprint.
 
 Goals, features and non-goals are in [`docs/product.md`](docs/product.md). How screens look, behave and
 read is in [`docs/design.md`](docs/design.md).
@@ -84,9 +85,10 @@ issues a maintainer opened: they can re-file someone else's.
   values under "This project" there. Skip that only if it could never apply to another screen. If there
   is a blueprint, **ask once whether it should apply to all projects**. If yes, move the rule up into the shared
   part and open a PR with the same change to `design.md` in the blueprint.
-- **Suggest other defaults for the blueprint** the same way: when the maintainer says a choice about technology,
-  product or ways of working is for all their projects, offer a PR to the blueprint. Follow its README, and leave
-  out anything private from this project. If you can't open a PR there, put the change in your final message.
+- **Suggest other defaults for the blueprint** the same way, if there is one: when the maintainer says a choice about technology,
+  product or ways of working is for all their projects, offer a PR to the blueprint. For any PR there,
+  follow its README and leave out anything private from this project. If you can't open it, put the change in
+  your final message.
 - **Record what finished work cost.** Before opening a PR, update
   [`docs/costs.md`](docs/costs.md) as it describes: merged PRs, work without a PR, and the totals.
   Don't add the PR you're opening.

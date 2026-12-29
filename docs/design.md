@@ -15,6 +15,8 @@ TODO: with exact values, not adjectives, and a good and a bad example where it h
 - **Layout**: page header, menu, widths, what changes on a phone.
 - **Patterns**: buttons, forms, lists, dialogs and confirmations, messages after an action.
 - **States**: loading, empty, no match and error, for everything that loads data.
+- **Usable by everyone**: text contrast of at least 4.5:1, everything reachable by keyboard, touch targets of at
+  least 44 px, and no sideways scrolling at 360 px wide.
 - **Words**: how buttons, labels and errors are written.
 
 Delete this file if the project has no user interface.

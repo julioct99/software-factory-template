@@ -42,6 +42,8 @@ The brief lives in `docs/product.md`, and the design rules in `docs/design.md`. 
 
 ### Your blueprint (optional)
 
+The template works without one: `/init-project` then proposes everything itself.
+
 This template is about how to build. What you like to build with goes in a repository of your own, private if
 you want, with a `README.md` and any of these files:
 
@@ -58,7 +60,9 @@ the agent can read it. Never put secrets in it.
 
 ### Or set it up by hand
 
-1. Fill in `docs/product.md`, and "This project" in `docs/design.md`. If you have a blueprint, copy its files in.
+1. Fill in `docs/product.md`, and "This project" in `docs/design.md`. 
+   If you have a blueprint, put its `design.md` above "This project", its stack and working style in `CLAUDE.md`,
+   and its product defaults in the brief. Leave out what you don't want public if this repository is.
 2. Fill in `scripts/setup.sh` (install dependencies) and `scripts/check.sh` (lint, test, build).
 3. Add your toolchain step to `.github/workflows/ci.yml`.
 4. Replace every `TODO` in `CLAUDE.md`, and `OWNER/REPO` in `.claude/settings.json`.
