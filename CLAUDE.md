@@ -93,7 +93,9 @@ a session can stop without notice, for example at a usage limit.
   "start a workstream for the next 3 tasks", follow `.claude/skills/workstream/SKILL.md`. They choose how many issues
   each time. Issues that can run side by side are built as one step, within the limit of 3 above. Branches are
   stacked instead of starting from `main`, and the maintainer's yes to the listed issues stands in for `ready`.
-  Say what is hard-blocked by an earlier issue at the top of the PR and of your plan.
+  Say what is hard-blocked by an earlier issue at the top of the PR and of your plan. In a Claude project, every
+  issue gets its own thread, opened at the start, and waits there for the earlier issues it builds on. The thread's
+  name starts with its place in the workstream, such as `2A · `.
 - **Offer what comes next.** When a PR merges, or the maintainer asks what's next, follow "What can start now"
   and "Offer it" in `.claude/skills/next-issue/SKILL.md`: the issues that can run together, or only the next
   one.
