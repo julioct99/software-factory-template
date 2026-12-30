@@ -105,8 +105,9 @@ Before the next step, make the branch it builds on, `workstream-<n>-<n>` with th
     in the limit below) or "start now", its hard blockers, and the maintainer's message that approved it, attached,
     with the list they were answering. Ask it to follow this file from "Build them".
   - Start each thread's name with its place in the workstream: the step's number, then a letter for each issue in that
-    step, also when there's only one. `A → (B + C) → D` becomes `1A · <title>`, `2A · <title>`, `2B · <title>` and
-    `3A · <title>`. Keep the prefix when the thread is renamed. Don't renumber when an issue leaves the workstream.
+    step, in the order of the list, also when there's only one. For `#4 → (#5 + #6) → #7` that is `1A · <title>`,
+    `2A · <title>`, `2B · <title>` and `3A · <title>`. Keep the prefix when the thread is renamed. Don't renumber when
+    an issue leaves the workstream.
   - A thread that has to wait reads its issue, shows its plan with what it's waiting for, and ends its turn. It creates
     no branch and writes no code until the coordinator says to start. Then it reads the issue and its comments again.
   - When a PR is stable, its thread messages the coordinator. Once the whole step is stable, the coordinator tells
