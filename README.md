@@ -15,7 +15,7 @@ them together, up to 3, each in its own session. Otherwise you're offered only t
 When issues depend on each other, you can ask for a workstream of any length: the agent builds them one after another,
 each PR stacked on the previous one, and you review and merge them in order. Issues in it that can run side by side
 are built together: A, B, C1, C2, D becomes A → B → (C1 + C2) → D. In a Claude project, every issue gets its own
-thread, which waits for the earlier ones if it needs to.
+thread, which waits for the earlier ones if it needs to. Its name starts with its place in the workstream, such as `2A`.
 
 It assumes GitHub and Claude Code.
 

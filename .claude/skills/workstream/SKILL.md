@@ -38,7 +38,7 @@ waits for the step below it if there is one. See "Who does what".
    such as its code, or a database change that has to be live. An issue that is only stacked to keep the order has none.
 7. **Show the plan**: the issues in order by number and title, blocks marked, with a line under each hard-blocked
    one: `⛔ Blocked by #4: needs its table to be live`. In a Claude project, also say that each issue gets its own
-   thread, and which ones wait.
+   thread, with its name, and which ones wait.
 8. **Get the approval.** Issues the maintainer named in the request, or that are already `ready`, are approved: start.
    If you picked any that aren't, or have questions, ask once for all of them. Their yes to the list approves
    exactly those issues, in place of `ready`. Don't apply the label. It doesn't approve merging.
@@ -96,16 +96,19 @@ Before the next step, make the branch it builds on, `workstream-<n>-<n>` with th
 
 ### Who does what
 
-- **One session**, only outside a Claude project: do the steps in order, and watch every open PR. Build a block side by side if you can run
-  subagents, one per issue, each in its own git worktree. You do their reviews and PRs. Otherwise build
-  its issues one after another, each still from the branch below the block.
+- **One session**, only outside a Claude project: do the steps in order, and watch every open PR. Build a block side by
+  side if you can run subagents, one per issue, each in its own git worktree. You do their reviews and PRs. Otherwise
+  build its issues one after another, each still from the branch below the block.
 - **A Claude project**: one thread per issue, so a block runs in several at once. Only the coordinator can start
   threads, so it agrees on the issues, records them, and then opens a thread for every issue, later steps included.
-  - Each thread gets: its one issue, the whole list, the issues it waits for or "start now", its hard blockers, and the
-    maintainer's message that approved it, attached, with the list they were answering. Ask it to follow this file
-    from "Build them".
+  - Each thread gets: its one issue, the whole list, what it waits for (earlier issues, or a free slot
+    in the limit below) or "start now", its hard blockers, and the maintainer's message that approved it, attached,
+    with the list they were answering. Ask it to follow this file from "Build them".
+  - Start each thread's name with its place in the workstream: the step's number, then a letter for each issue in that
+    step, also when there's only one. `A → (B + C) → D` becomes `1A · <title>`, `2A · <title>`, `2B · <title>` and
+    `3A · <title>`. Keep the prefix when the thread is renamed. Don't renumber when an issue leaves the workstream.
   - A thread that has to wait reads its issue, shows its plan with what it's waiting for, and ends its turn. It creates
-    no branch and writes no code until the coordinator says to start.
+    no branch and writes no code until the coordinator says to start. Then it reads the issue and its comments again.
   - When a PR is stable, its thread messages the coordinator. Once the whole step is stable, the coordinator tells
     the threads of the next one to start, with the branch or branches below and their PRs. If a step gets stuck, it
     tells the waiting threads above why. If an issue leaves the workstream, it tells that issue's thread to stop.
